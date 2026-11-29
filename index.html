@@ -100,10 +100,10 @@ footer{background:var(--navy);color:#cbd5e1;padding:36px 20px;font-size:.9rem}fo
 <p>We keep this community small and real, so every member goes through a short screening<br>Access is for people who come with good intentions, who value real friendship and who respect others<br>The access fee keeps out the unserious and anyone with ill intent, and it protects you and every member<br>If this sounds like you, it was made for you</p>
 <div class="agent"><div class="av">Z<img src="img/zee.jpg" alt="Zee" onerror="this.remove()"></div><div><b>Hi, I'm Zenret<br>but you can call me Zee</b><span>One of the community agents for Nigeria<br>I'll process your access</span></div></div><button class="btn" id="fee" style="margin-top:22px">I want to be a member</button></div></section>
 <section id="paysec" class="hide"><div class="w center"><h2>Your access fee</h2>
-<div class="pay"><b>Access fee</b><p class="acc" style="letter-spacing:0;margin:4px 0 0">₦1,230</p><div class="loc" id="loc"></div>
+<div class="pay"><b>Access fee</b><p class="acc" id="main" style="letter-spacing:0;margin:4px 0 0">£0.62</p><div class="loc" id="loc"></div>
 <dl><dt>Bank</dt><dd>Moniepoint</dd><dt>Account name</dt><dd>Omnipay-zenret Jerry</dd><dt>Account number</dt><dd class="acc" id="acc">6664808238</dd></dl>
 <button class="btn" id="copy" style="width:100%">Copy account number</button>
-<p class="note">Transfer the exact access fee of ₦1,230 or its equivalent in naira<br>Use International Friendship as the payment remark</p></div></div></section>
+<p class="note">Transfer the exact amount of ₦1,230 in naira to the account below<br>Use International Friendship as the payment remark</p></div></div></section>
 <section style="padding-top:0"><div class="w center"><h2>Already made your payment?</h2>
 <div class="pay" id="rbox"><form id="rf"><label class="up" for="rcpt"><input id="rcpt" type="file" accept="image/jpeg,image/png,application/pdf"><b id="rn">Tap to upload your receipt</b><span class="loc">JPG, PNG or PDF · max 5 MB</span></label>
 <div class="err" id="rerr"></div><button class="btn" id="rbtn" style="width:100%" type="submit"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>Submit correct receipt and access WhatsApp group</button></form>
@@ -130,8 +130,10 @@ async function send(fd){try{const c=new AbortController();setTimeout(()=>c.abort
 $("cl").innerHTML=C.map(c=>`<option value="${c}">`).join("");
 function show(a){app=a;
  $("wel").textContent=`Welcome ${a.name.split(" ")[0]}, you're one step away from joining a private community of friends from all over the world`;
- const c=CUR[a.country]||["USD",1],amt=BASE_NGN/NGN_PER_USD*c[1];
- try{$("loc").textContent=c[0]==="NGN"?"":`≈ ${new Intl.NumberFormat(undefined,{style:"currency",currency:c[0],maximumFractionDigits:amt<100?2:0}).format(amt)} in ${a.country} (approximate)`}catch(_){}
+ const fmt=(cur,v)=>new Intl.NumberFormat(undefined,{style:"currency",currency:cur,maximumFractionDigits:v<100?2:0}).format(v);
+ const gbp=BASE_NGN/NGN_PER_USD*CUR["United Kingdom"][1],c=CUR[a.country]||["USD",1],amt=BASE_NGN/NGN_PER_USD*c[1];
+ try{$("main").textContent=fmt("GBP",gbp);
+  $("loc").textContent=c[0]==="GBP"?"":c[0]==="NGN"?"₦1,230 in Nigeria":`≈ ${fmt(c[0],amt)} in ${a.country} (approximate)`}catch(_){}
  $("s1").classList.add("hide");$("s2").classList.remove("hide");window.scrollTo(0,0)}
 $("f").addEventListener("submit",e=>{e.preventDefault();
  const d={name:$("name").value.trim(),country:$("country").value.trim(),age:+$("age").value,job:$("job").value.trim(),why:$("why").value.trim(),give:$("give").value.trim()};
